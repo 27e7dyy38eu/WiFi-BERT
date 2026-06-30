@@ -48,23 +48,6 @@ WiFi-BERT/
 └── 3_test/                       # 阶段三：模型测试与评估            
     └── test.py                   # 加载微调后的模型进行推理
 ```
----
-
-## ⚙️ 环境依赖与安装
-
-确保你的环境已安装 Python 3.8+ 和 CUDA（如果使用 GPU）。
-
-```bash
-# 克隆项目
-git clone https://github.com/YOUR_GITHUB_USERNAME/WiFi-BERT.git
-cd WiFi-BERT
-
-# 安装依赖（推荐使用虚拟环境）
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-pip install numpy pandas scapy tqdm scikit-learn transformers
-```
-
----
 
 ## 🚀 快速开始（完整工作流）
 
