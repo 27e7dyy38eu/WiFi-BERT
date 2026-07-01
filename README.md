@@ -46,27 +46,27 @@
 ```
 .
 ├── README.md
-├── 1_pre-training/
-│   ├── data/
-│   ├── model/
-│   ├── pcap2token_pre.py
-│   ├── bert.py
-│   ├── test_pre.py
-│   └── run.ipynb
+├── 1_pre-training/            #预训练
+│   ├── data/                  #预训练token数据
+│   ├── model/                 #预训练模型存放
+│   ├── pcap2token_pre.py      #预训练数据处理代码（pcap转token）
+│   ├── bert.py                #预训练BERT模型代码
+│   ├── test_pre.py            #预训练测试代码
+│   └── run.ipynb              #jupyter
 ├── 2_fine-tuning/
-│   ├── processed_sequences/
-│   ├── model/
-│   ├── finetuned_model/
+│   ├── processed_sequences/   #微调token数据
+│   ├── model/                 #预训练模型存放
+│   ├── finetuned_model/       #微调模型存放
 │   ├── pcap2token_ft.py
-│   ├── ft.py
+│   ├── ft.py                  #微调模型代码
 │   ├── test_ft.py
 │   └── run.ipynb
 └── LICENSE
-    ├── model/
-    ├── newmodel/
-    ├── rf.py
-    ├── LSTM.py
-    ├── ft.py
+    ├── model/                 #预训练模型存放
+    ├── newmodel/              #全量模型存放
+    ├── rf.py                  #基线：随机森林
+    ├── LSTM.py                #基线：LSTM
+    ├── ft.py                  #微调模型代码
     ├── new.py
     ├── final.py
     └── run.ipynb
