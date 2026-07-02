@@ -1,88 +1,73 @@
----
+# WiFi-BERT Training Code and Token Dataset
 
-# WiFi-BERT训练代码及token数据集
+## Overview
 
-## 概述
+This repository provides pre-processed **training code for WiFi-BERT and an 802.11 data frame token dataset**, including pre-training, fine-tuning, and baseline model comparisons, suitable for machine learning/deep learning tasks in wireless network traffic analysis, intrusion detection, protocol reverse engineering, and more.
 
-本仓库提供经过预处理后的 **WiFi-BERT的训练代码及802.11数据帧流token数据集**，包括预训练、微调和基线模型对比，适用于无线网络流量分析、入侵检测、协议逆向等机器学习/深度学习任务。
+Due to the strict storage size limits per repository and individual file on GitHub, the original complete **802.11 data frame pcap files** cannot be hosted directly here. Therefore, this repository only provides the cleaned, segmented, and vectorized **Token sequence dataset** (lightweight text/numeric format) for quick download and use.
 
-由于 GitHub 平台对单仓库及单个文件有严格的存储大小限制，原始完整的 **802.11 数据帧 pcap 文件**无法直接托管于此。因此，本仓库仅上传经过清洗、切分和向量化转换的 **Token 序列数据集**（轻量级文本/数值格式），以便于快速下载和使用。
+## Dataset Description
 
----
+- **Processed Token Dataset**:  
+  - Format: `JSON`  
+  - Content: Each line represents a data frame's key fields (e.g., frame header, control fields, addresses, sequence numbers, etc.) encoded as discrete token sequences, with labels (e.g., frame type, subtype, encryption status, etc.) preserved.  
+  - Size: ~ `1 GB`
 
-## 数据集说明
+- **Original pcap files**:  
+  - Contain full raw binary data of 802.11 wireless frames, suitable for deep protocol parsing, custom feature extraction, or experiment replication.  
+  - Due to large size (~`12 GB`), they have been uploaded to **Baidu Netdisk**.
 
-- **处理后的 Token 数据集**：  
-  - 格式：`JSON`  
-  - 内容：每行代表一个数据帧的关键字段（如帧头、控制字段、地址、序列号等）经编码后的离散 Token 序列，同时保留标签（如帧类型、子类型、加密状态等）。  
-  - 大小：约 `1 GB`
+## Download Original pcap Files
 
-- **原始 pcap 文件**：  
-  - 包含完整的 802.11 无线帧原始二进制数据，可用于深度协议解析、自定义特征提取或复现实验。  
-  - 由于体积较大（约`12 GB`），已上传至 **百度网盘**。
+The original 802.11 data frame pcap files can be downloaded from Baidu Netdisk:
 
----
+**Link**: [https://pan.baidu.com/s/1EFVpm27YMZ92SEXE0H5xFA ]  
+**Extraction Code**: [WIFI]
 
-## 下载原始 pcap 文件
+## Usage Recommendations
 
-原始 802.11 数据帧 pcap 文件请从百度网盘下载：
+1. If you only need to train/validate models, you can directly use the Token dataset in this repository.
+2. If you need to re-extract features, verify preprocessing logic, or perform low‑level protocol analysis, please download the original pcap files and use the preprocessing scripts provided in this repository to convert them yourself.
 
-**链接**：[https://pan.baidu.com/s/1EFVpm27YMZ92SEXE0H5xFA ]  
-**提取码**：[WIFI]
-
----
-
-## 使用建议
-
-1. 若仅进行模型训练/验证，直接使用本仓库的 Token 数据集即可。
-2. 若需要重新提取特征、验证预处理逻辑或进行底层协议分析，请下载原始 pcap 文件，并配合本仓库提供的预处理脚本自行转换。
-
----
-
-## 文件结构
+## File Structure
 
 ```
 .
 ├── README.md
-├── 1_pre-training/            #预训练
-│   ├── data/                  #预训练token数据
-│   ├── model/                 #预训练模型存放
-│   ├── pcap2token_pre.py      #预训练数据处理代码（pcap转token）
-│   ├── bert.py                #预训练BERT模型代码
-│   ├── test_pre.py            #预训练测试代码
-│   └── run.ipynb              #jupyter
+├── 1_pre-training/           # Pre-training
+│   ├── data/                 # Pre-training token data
+│   ├── model/                # Pre-trained model storage
+│   ├── pcap2token_pre.py     # Pre-training data processing code (pcap to token)
+│   ├── bert.py               # Pre-training BERT model code
+│   ├── test_pre.py           # Pre-training test code
+│   └── run.ipynb             # Jupyter notebook
 ├── 2_fine-tuning/
-│   ├── processed_sequences/   #微调token数据
-│   ├── model/                 #预训练模型存放
-│   ├── finetuned_model/       #微调模型存放
+│   ├── processed_sequences/  # Fine-tuning token data
+│   ├── model/                # Pre-trained model storage
+│   ├── finetuned_model/      # Fine-tuned model storage
 │   ├── pcap2token_ft.py
-│   ├── ft.py                  #微调模型代码
+│   ├── ft.py                 # Fine-tuning model code
 │   ├── test_ft.py
 │   └── run.ipynb
 └── LICENSE
-    ├── model/                 #预训练模型存放
-    ├── newmodel/              #全量模型存放
-    ├── rf.py                  #基线：随机森林
-    ├── LSTM.py                #基线：LSTM
-    ├── ft.py                  #微调模型代码
+    ├── model/                # Pre-trained model storage
+    ├── newmodel/             # Full model storage
+    ├── rf.py                 # Baseline: Random Forest
+    ├── LSTM.py               # Baseline: LSTM
+    ├── ft.py                 # Fine-tuning model code
     ├── new.py
     ├── final.py
     └── run.ipynb
 ```
 
----
+## Citation and License
 
-## 引用与许可
+If you use this dataset in your research, please cite this repository.  
+This dataset is distributed under the [MIT / CC BY-NC 4.0] license.
 
-如果您在研究中使用了本数据集，请引用本仓库。  
-本数据集遵循 [MIT / CC BY-NC 4.0] 许可证。
+## Contact
 
----
+For any questions or requests, please contact us via email: `hanz78843@gmail.com`
+If you enjoy this project, please star it.
+**Last Updated**: 2026-07-01
 
-## 联系方式
-
-如有问题或需求，请通过邮箱 `hanz78843@gmail.com` 联系。
-
----
-
-**最后更新**：2026-07-01
